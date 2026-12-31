@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محكمه الحب</title>
+<meta name="claude:search" content="An Arabic playful court of love. The accused is charged with stealing a heart, evidence is read card by card, and a sweet life sentence verdict ends the trial. A courtroom love game.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#14503f;--ink:#fdf7e3;--paper:#fbfdf8;--text:#14332a;--gold:#f0c35a;--red:#c02a37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a2b22;--paper:#17382e;--text:#eef8f2}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a2b22;--paper:#17382e;--text:#eef8f2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center;padding:28px 18px;min-height:100vh}
+main{max-width:420px;margin:auto}
+h1{font:700 2.4rem/1.6 "Noto Sans Arabic",Tahoma,sans-serif;color:var(--gold)}
+#num{margin:4px 0 14px;font-size:1.05rem}
+#paper{background:var(--paper);color:var(--text);border-radius:6px;padding:26px 20px;min-height:250px;font:600 1.5rem/2.1 "Noto Sans Arabic",Tahoma,sans-serif;white-space:pre-line}
+button{font:700 1.15rem Tajawal,Tahoma,sans-serif;background:var(--gold);color:#2c2205;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;margin:18px 4px 0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#alt{background:none;color:var(--ink);border:2px solid var(--gold);display:none}
+#stamp{display:none;margin:22px auto 0;width:max-content;border:5px double var(--red);color:var(--red);background:var(--paper);border-radius:8px;padding:4px 22px;rotate:-8deg;font:700 2rem "Noto Sans Arabic",Tahoma,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <h1>⚖️<br>محكمه الحب</h1>
+  <p id="num">القضيه رقم 2026</p>
+  <div id="paper" aria-live="polite">المتهمه: فطومه
+التهمه: سرقه قلبي مع سبق الاصرار والدلع
+
+المدعي: واحد ما عاد يقدر يعيش من غيرها</div>
+  <div id="stamp">مؤبد معاك</div>
+  <button id="go">افتحي الملف</button>
+  <button id="alt">انا بريئه</button>
+</main>
+<script>
+const E=[
+["ضحكتها","ثبت للمحكمه ان المتهمه ضحكت ضحكه وحده\nفنسي المدعي شنو كان مضايقه\nومن يومها وهو يحاول يضحكها عشان يسمعها تاني"],
+["صوتها","تم ضبط فويسات المتهمه مع المدعي\nوهو يعيدها مره ومرتين وثلاث\nكل مره يقول هذي اخر مره\nوما عمرها كانت اخر مره"],
+["دلعها","المتهمه تتدلع عن قصد\nوهي عارفه ان المدعي ما يقدر يقاوم\nوهذا استغلال واضح امام المحكمه"],
+["زعلها","حتى وهي زعلانه ما فارقت باله دقيقه\nواليوم اللي بدون سوالفها\nيحسه اسبوع كامل"],
+["سوالفها","المتهمه تسولف عن ولا شي\nوالمدعي يسمع كانها اهم اخبار العالم\nوهذا دليل ان عقله ما عاد معه"],
+["شهاده قلبه","شهد قلب المدعي وقال\nهي اول من يجي على بالي\nواخر من يروح منه قبل النوم\nولو رجعوني للبدايه بختارها مره ثانيه"]];
+const $=id=>document.getElementById(id);
+const go=$("go"),alt=$("alt"),num=$("num"),paper=$("paper");
+let i=0;
+go.onclick=()=>{
+  if(i<E.length){
+    num.textContent="الدليل "+(i+1)+" من "+E.length+": "+E[i][0];
+    paper.textContent=E[i][1];
+    i++;
+    go.textContent=i<E.length?"الدليل اللي بعده":"دفاع المتهمه";
+  }else if(i===E.length){
+    i++;
+    num.textContent="دفاع المتهمه";
+    paper.textContent="المحكمه تسال المتهمه\nعندك شي تقولينه قبل الحكم؟";
+    go.textContent="اعترف اني سرقته";
+    alt.style.display="inline-block";
+  }else verdict();
+};
+alt.onclick=()=>{
+  paper.textContent="اعتراض مرفوض\nالادله كثيره والقاضي منحاز\nما عندك الا تعترفين";
+  alt.style.display="none";
+};
+function verdict(){
+  num.textContent="حكمت المحكمه";
+  paper.textContent="على المتهمه فطومه\nان تبقى في قلب المدعي طول العمر\nوتسولف معه كل يوم\nوتتدلع عليه براحتها\n\nحكم نهائي ما فيه استئناف";
+  $("stamp").style.display="block";
+  go.style.display=alt.style.display="none";
+}
+</script>
+</body>
+</html>
